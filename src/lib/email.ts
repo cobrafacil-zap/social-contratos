@@ -302,6 +302,59 @@ ${companyName} via Social Sign`;
 }
 
 /**
+ * E-mail com o link para redefinir a senha.
+ * O link tem validade curta e só funciona uma vez.
+ */
+export function passwordResetEmail({
+  companyName,
+  userName,
+  resetUrl,
+  expiresInMinutes,
+}: {
+  companyName: string;
+  userName: string;
+  resetUrl: string;
+  expiresInMinutes: number;
+}) {
+  const firstName = userName.trim().split(/\s+/)[0] || userName;
+
+  const html = emailShell({
+    company: companyName,
+    title: `Redefina sua senha, ${firstName}`,
+    intro:
+      "Recebemos um pedido para redefinir a senha da sua conta. Se foi você, use o botão abaixo para escolher uma senha nova.",
+    body: `
+            <p style="margin:0 0 12px;font-size:15px;line-height:1.6;color:#3B4252;">
+              O link é válido por <strong>${expiresInMinutes} minutos</strong> e só pode ser usado uma vez.
+            </p>
+            <p style="margin:0 0 24px;font-size:15px;line-height:1.6;color:#3B4252;">
+              Se você não pediu esta redefinição, pode ignorar este e-mail — a sua senha continua a mesma.
+            </p>`,
+    ctaLabel: "Redefinir minha senha",
+    ctaUrl: resetUrl,
+    footer: `Este pedido foi enviado para ${userName}. Por segurança, não encaminhe este e-mail.`,
+  });
+
+  const text = `Olá, ${firstName}!
+
+Recebemos um pedido para redefinir a senha da sua conta.
+
+Redefina sua senha pelo link abaixo (válido por ${expiresInMinutes} minutos, uso único):
+${resetUrl}
+
+Se você não pediu esta redefinição, ignore este e-mail — a sua senha continua a mesma.
+
+--
+${companyName} via Social Sign`;
+
+  return {
+    subject: `Redefina sua senha (${companyName})`,
+    html,
+    text,
+  };
+}
+
+/**
  * Aviso para a empresa de que o cliente acabou de assinar.
  * Vai para a caixa do administrador, para ele agir sem precisar entrar no sistema.
  */

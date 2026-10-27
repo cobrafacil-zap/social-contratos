@@ -1,5 +1,6 @@
 "use client";
 import { useActionState } from "react";
+import Link from "next/link";
 import { Loader2 } from "lucide-react";
 import { loginAction, type LoginState } from "./actions";
 
@@ -13,7 +14,15 @@ export function LoginForm({ next }: { next: string }) {
         <input id="email" name="email" type="email" autoComplete="username" required className="field" placeholder="voce@empresa.com" />
       </div>
       <div>
-        <label htmlFor="password" className="mb-1.5 block text-sm font-semibold">Senha</label>
+        <div className="mb-1.5 flex items-center justify-between gap-2">
+          <label htmlFor="password" className="block text-sm font-semibold">Senha</label>
+          <Link
+            href="/esqueci-senha"
+            className="link-underline text-xs font-semibold text-cobalt hover:text-cobalt-dark"
+          >
+            Esqueci minha senha
+          </Link>
+        </div>
         <input id="password" name="password" type="password" autoComplete="current-password" required className="field" />
       </div>
       <label className="flex cursor-pointer items-center gap-2.5 text-sm text-ink-soft">

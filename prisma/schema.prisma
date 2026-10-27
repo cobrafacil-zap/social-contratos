@@ -122,6 +122,12 @@ model User {
   updatedAt    DateTime  @updatedAt
   deletedAt    DateTime?
 
+  // Recuperação de senha: guarda só o hash do token e o prazo dele.
+  // O token em si existe apenas no link enviado por e-mail.
+  passwordResetTokenHash  String?
+  passwordResetExpiresAt  DateTime?
+  passwordResetRequestedAt DateTime?
+
   company       Company        @relation(fields: [companyId], references: [id])
   contracts     Contract[]
   notifications Notification[]

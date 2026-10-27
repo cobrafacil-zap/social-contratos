@@ -4,6 +4,8 @@ import type { NextAuthConfig } from "next-auth";
 export const PUBLIC = [
   "/login",
   "/cadastro",
+  "/esqueci-senha",
+  "/redefinir-senha",
   "/s/",
   "/verificar/",
   "/privacidade",
