@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="pt-BR" class="h-full"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Combo Completo | Fornecedores e Materiais Exclusivos</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&amp;display=swap" rel="stylesheet">
+  <style>
+    html, body { width: 100%; min-width: 0; height: 100%; overflow-x: hidden; }
+    *, *::before, *::after { box-sizing: border-box; max-width: 100%; }
+    * { font-family: 'Montserrat', sans-serif; }
+    img { display: block; max-width: 100%; width: auto; height: auto; }
+    .glow-pink { box-shadow: 0 0 20px #ff2d8a, 0 0 60px #ff2d8a55; }
+    .glow-pink:hover { box-shadow: 0 0 30px #ff2d8a, 0 0 80px #ff2d8a88; }
+    .text-glow-pink { text-shadow: 0 0 20px #ff2d8a88; }
+    .neon-border { border: 2px solid #ff2d8a; box-shadow: 0 0 10px #ff2d8a55, inset 0 0 10px #ff2d8a22; }
+    @keyframes pulse-glow { 0%,100% { opacity:1; } 50% { opacity:0.7; } }
+    .animate-pulse-glow { animation: pulse-glow 2s infinite; }
+    @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    .animate-float { animation: float 3s ease-in-out infinite; }
+    .bg-radial { background: radial-gradient(ellipse at center top, #1a0a1a 0%, #000 70%); }
+    body { padding-top: 56px; box-sizing: border-box; }
+    .app-wrapper { width: 100%; max-width: 100%; min-width: 0; height: 100%; overflow-x: hidden; overflow-y: auto; }
+    .price-box { width: min(960px, calc(100% - 32px)); background: #111; border: 2px solid #F5C542; border-radius: 25px; padding: 42px 44px; text-align: center; box-shadow: 0 0 30px rgba(245,197,66,.25), 0 0 60px rgba(255,0,120,.15); position: relative; overflow: hidden; box-sizing: border-box; margin: 0 auto; }
+    .offer-columns { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(310px, .95fr); align-items: center; }
+    .offer-details { padding: 8px 44px 8px 0; text-align: left; }
+    .offer-pricing { border-left: 1px solid rgba(255,255,255,.18); padding: 8px 0 8px 44px; text-align: center; }
+    .ribbon { position: absolute; top: 16px; right: -37px; z-index: 1; background: #ff006a; color: white; padding: 8px 48px; font-weight: bold; transform: rotate(45deg); font-size: 14px; box-shadow: 0 3px 10px rgba(0,0,0,.3); }
+    .price-box h2 { color: #ff2ca3; font-size: clamp(22px, 2.2vw, 30px); line-height: 1.2; margin: 0 0 6px; text-transform: uppercase; }
+    .offer-subtitle { margin: 0 0 22px; color: #f5f5f5; font-size: clamp(18px, 1.8vw, 25px); }
+    .offer-includes { color:#f2c96b; font-weight:700; margin:0 0 12px; }
+    .old-price { color: #999; font-size: 22px; text-decoration: line-through; margin-bottom: 8px; }
+    .price-amount { font-size: clamp(38px, 4.2vw, 54px); font-weight: bold; color: white; line-height: 1; white-space: nowrap; }
+    .installments { margin-top: 10px; font-size: 20px; color: #ff2ca3; font-weight: bold; }
+    .pix-info { margin-top: 12px; color: #F5C542; font-size: 20px; font-weight: bold; }
+    .save-amount { margin-top: 18px; background: #241d00; padding: 10px; border-radius: 10px; color: #F5C542; font-weight: bold; }
+    .timer-box { margin-top: 18px; background: #1c1c1c; padding: 13px; border-radius: 15px; }
+    .timer-box h3 { color: #ff4444; margin: 0 0 6px; font-size: 15px; }
+    .count { font-size: 32px; font-weight: bold; color: #ff3333; letter-spacing: 3px; text-shadow: 0 0 20px #ff3333, 0 0 40px #ff333388; }
+    .price-box ul { margin: 0; padding: 0; text-align: left; list-style: none; }
+    .price-box li { margin-bottom: 12px; color: #ddd; font-size: 16px; }
+    .price-box li:before { content: "✔ "; color: #00d26a; font-weight: bold; }
+    .price-button { display: inline-block; width: 100%; margin-top: 18px; padding: 15px; border: none; border-radius: 60px; background: linear-gradient(90deg,#ff007a,#ff2ca3); color: white; font-size: 16px; font-weight: bold; cursor: pointer; transition: .3s; box-shadow: 0 10px 30px rgba(255,0,120,.4); text-align: center; white-space: normal; word-break: break-word; position: relative; z-index: 2; box-sizing: border-box; }
+    .price-button:hover { transform: scale(1.04); box-shadow: 0 0 40px rgba(255,0,120,.7); }
+
+    @media (max-width: 768px) {
+      .price-box { width: calc(100% - 24px); max-width: 500px; padding: 56px 20px 22px; border-radius: 20px; }
+      .offer-columns { display: block; }
+      .offer-details, .offer-pricing { padding: 0; }
+      .offer-details { text-align: center; }
+      .offer-pricing { border-left: 0; border-top: 1px solid rgba(255,255,255,.16); margin-top: 18px; padding-top: 18px; }
+      .ribbon { top: 14px; right: -31px; padding: 7px 42px; font-size: 12px; }
+      .price-box h2 { font-size: clamp(20px, 6vw, 25px); padding-right: 42px; padding-left: 8px; }
+      .offer-subtitle { font-size: 19px; margin-bottom: 17px; }
+      .offer-includes { margin-bottom: 10px; }
+      .price-box li { margin-bottom: 9px; font-size: 15px; }
+      .price-amount { font-size: clamp(36px, 10vw, 44px); }
+      .installments, .pix-info { font-size: 18px; }
+      .save-amount { margin-top: 14px; padding: 9px; }
+      .timer-box { margin-top: 14px; padding: 11px; }
+      .count { font-size: 29px; }
+      .price-button { margin-top: 14px; padding: 13px 12px; font-size: 14px; border-radius: 40px; }
+      .secure-info { margin-top: 14px; }
+      .fixed { max-width: 100vw !important; overflow: hidden; }
+    }
+    .secure-info { margin-top: 18px; color: #bbb; font-size: 14px; }
+    .stars-info { margin-top: 10px; color: #FFD700; font-size: 16px; }
+  </style>
+ </head>
+ <body data-template-id="__page-root" class="h-full text-white overflow-auto" style="padding-top: 56px; background: rgb(0, 0, 0);">
+  <div class="app-wrapper">
+   <!-- Floating Timer - Fixed to viewport -->
+   <div class="fixed top-0 left-0 z-99999 bg-gradient-to-r from-red-950 via-red-900 to-red-950 border-b-4 border-red-400 px-4 py-3 sm:py-4 backdrop-blur-md flex items-center justify-center gap-3 sm:gap-8" style="box-shadow: 0 0 50px rgba(239, 68, 68, 0.6), 0 4px 20px rgba(0, 0, 0, 0.8), inset 0 0 20px rgba(255, 68, 68, 0.1); height: 56px; position: fixed; top: 0; left: 0; right: 0; width: 100%; z-index: 99999;">
+    <p data-template-id="timer-label" class="canva-text text-red-100 text-xs sm:text-sm font-bold tracking-wider whitespace-nowrap animate-pulse" style="color: rgb(209, 213, 219); font-weight: 600; font-style: normal; font-size: 13px;">⏰ OFERTA EXPIRA:</p>
+    <div class="flex items-center justify-center gap-2 sm:gap-3 px-3 sm:px-6 py-2 rounded-xl bg-red-950/60 border border-red-400/50" style="box-shadow: 0 0 30px rgba(255, 68, 68, 0.4), inset 0 0 15px rgba(255, 68, 68, 0.1);">
+     <div id="floating-timer-minutes" class="text-2xl sm:text-4xl font-black font-mono tracking-tighter" style="color: #ff3333; text-shadow: 0 0 30px #ff3333, 0 0 60px #ff333388;">
+      19
+     </div>
+     <div class="text-xl sm:text-3xl font-black font-mono" style="color: #ffaa00; text-shadow: 0 0 20px #ffaa00;">
+      :
+     </div>
+     <div id="floating-timer-seconds" class="text-2xl sm:text-4xl font-black font-mono tracking-tighter" style="color: #ff3333; text-shadow: 0 0 30px #ff3333, 0 0 60px #ff333388;">
+      00
+     </div>
+    </div>
+    <p class="text-red-200 font-black text-xs sm:text-sm animate-pulse hidden sm:inline-block tracking-wide">🔥 APROVEITE AGORA! 🔥</p>
+   </div>
+   <div class="w-full min-h-full bg-radial">
+    <!-- Hero -->
+    <section class="w-full px-4 pt-16 pb-20 text-center relative overflow-hidden">
+     <div class="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-96 bg-pink-500/10 rounded-full blur-3xl"></div>
+     <div class="absolute top-20 right-10 w-64 h-64 bg-yellow-500/5 rounded-full blur-3xl"></div>
+     <div class="relative z-10 max-w-4xl mx-auto">
+      <p class="text-pink-400 font-bold tracking-widest text-sm mb-4 animate-pulse-glow">✨ OFERTA EXCLUSIVA ✨</p>
+      <h1 data-template-id="hero-title" class="canva-text text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-black text-glow-pink leading-tight mb-4 sm:mb-6" style="color: rgb(255, 255, 255); font-weight: 900; font-style: normal; font-size: 32px;">COMBO COMPLETO: TUDO O QUE VOCÊ PRECISA EM UM ÚNICO ACESSO</h1>
+      <p data-template-id="hero-subtitle" class="canva-text text-sm sm:text-base md:text-lg text-gray-300 max-w-2xl mx-auto mb-6 sm:mb-10 px-2" style="color: rgb(209, 213, 219); font-weight: 400; font-style: normal; font-size: 16px;">Você recebe o TOP 50+ Fornecedores, o TOP 10 de Maquiagem, o Assessor Exclusivo e o Grupo de Divisão de Caixas em uma única compra.</p>
+      <div class="animate-float mb-6 sm:mb-10 mx-auto max-w-xs sm:max-w-lg" style="filter: drop-shadow(0 25px 50px rgba(255, 45, 138, 0.4)) drop-shadow(0 10px 20px rgba(0, 0, 0, 0.8));">
+      <img data-template-id="hero-product-image" class="canva-image w-full h-auto rounded-2xl" loading="lazy" src="../img/top 50.png" alt="Pacote completo de fornecedores">
+      </div><a href="#price-box" data-template-id="cta-hero" class="canva-button inline-block text-white font-extrabold text-sm sm:text-base md:text-lg px-6 sm:px-10 py-3 sm:py-4 rounded-full glow-pink transition-all duration-300 hover:scale-105" style="background: linear-gradient(0deg, rgb(219, 39, 119), rgb(236, 72, 153)); color: rgb(255, 255, 255); font-weight: 800; font-style: normal; font-size: 16px;">QUERO ACESSO AGORA</a>
+     </div>
+    </section>
+   </div><!-- Story Section -->
+   <section class="w-full px-4 py-16 sm:py-24 max-w-5xl mx-auto">
+    <div class="text-center mb-12 sm:mb-16">
+     <p class="text-pink-400 font-bold tracking-widest text-sm mb-4 animate-pulse-glow">💖 NOSSA HISTÓRIA 💖</p>
+     <h2 data-template-id="story-title" class="canva-text text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-glow-pink leading-tight mb-4" style="color: rgb(255, 255, 255); font-weight: 900; font-style: normal; font-size: 24px;">A HISTÓRIA POR TRÁS DA CBTUDO10</h2>
+     <p data-template-id="story-subtitle" class="canva-text text-gray-300 text-sm sm:text-base md:text-lg max-w-2xl mx-auto" style="color: rgb(209, 213, 219); font-weight: 400; font-style: normal; font-size: 16px;">Uma história real de dedicação, família e empreendedorismo que transformou vidas</p>
+    </div>
+    <div class="flex justify-center">
+     <div class="w-full max-w-2xl">
+      <div data-template-id="story-card" class="canva-card rounded-3xl p-6 sm:p-8 md:p-10 backdrop-blur-sm border border-pink-500/30 hover:border-pink-500/50 transition-all duration-300" style="box-shadow: rgba(255, 45, 138, 0.15) 0px 0px 30px, rgba(255, 45, 138, 0.05) 0px 0px 20px inset; background: linear-gradient(135deg, rgba(236, 72, 153, 0.098), rgb(0, 0, 0), rgba(234, 179, 8, 0.05));">
+       <h3 data-template-id="story-greeting" class="canva-text text-xl sm:text-2xl font-bold text-pink-300 mb-4" style="color: rgb(249, 168, 212); font-weight: 700; font-style: normal; font-size: 19px;">Oi, eu sou a Dudah 💖</h3>
+       <p data-template-id="story-p1" class="canva-text text-gray-300 text-sm sm:text-base leading-relaxed mb-4" style="color: rgb(209, 213, 219); font-weight: 400; font-style: normal; font-size: 16px;">Tenho 25 anos, sou mãe da Clarinha, esposa do Gu e empreendedora desde 2018.</p>
+       <p data-template-id="story-p2" class="canva-text text-gray-300 text-sm sm:text-base leading-relaxed mb-4" style="color: rgb(209, 213, 219); font-weight: 400; font-style: normal; font-size: 16px;">Já tentei várias formas de ganhar dinheiro, mas foi com minha loja de maquiagem e produtos populares que finalmente consegui mudar minha realidade.</p>
+       <p data-template-id="story-p3" class="canva-text text-sm sm:text-base leading-relaxed mb-4 font-bold text-yellow-300" style="color: rgb(253, 224, 71); font-weight: 700; font-style: normal; font-size: 16px;">Com muito esforço e dedicação, consegui faturar mais de R$70 mil em um único mês.</p>
+       <p data-template-id="story-p4" class="canva-text text-gray-300 text-sm sm:text-base leading-relaxed mb-4" style="color: rgb(209, 213, 219); font-weight: 400; font-style: normal; font-size: 16px;">Depois de anos testando fornecedores, errando, acertando e aprendendo na prática, reuni os melhores contatos e materiais em um pacote completo.</p>
+       <p data-template-id="story-p5" class="canva-text text-sm sm:text-base leading-relaxed mb-6 font-bold text-pink-300" style="color: rgb(249, 168, 212); font-weight: 700; font-style: normal; font-size: 16px;">Hoje compartilho essa oportunidade com pessoas que também querem começar, crescer e lucrar vendendo produtos baratos e de alta saída.</p><!-- Polaroids -->
+       <div class="flex flex-wrap justify-center gap-6 sm:gap-8 mt-8 pt-6 border-t border-pink-500/20">
+        <div class="transform -rotate-3 hover:rotate-0 transition-transform duration-300" style="filter: drop-shadow(0 10px 30px rgba(255, 45, 138, 0.2));">
+         <div class="bg-gradient-to-br from-pink-100 to-yellow-50 rounded-lg overflow-hidden p-2 sm:p-3 w-28 sm:w-32">
+          <img data-template-id="polaroid-family-image" class="canva-image w-full h-24 sm:h-28 object-cover rounded" loading="lazy" src="../img/familia 01.jpg" alt="Minha Família">
+          <p class="text-center text-pink-600 font-bold text-xs mt-1">Minha Família 💖</p>
+         </div>
+        </div>
+        <div class="transform rotate-2 hover:rotate-0 transition-transform duration-300" style="filter: drop-shadow(0 10px 30px rgba(212, 165, 23, 0.2));">
+         <div class="bg-gradient-to-br from-yellow-50 to-pink-50 rounded-lg overflow-hidden p-2 sm:p-3 w-28 sm:w-32">
+          <img data-template-id="polaroid-store-image" class="canva-image w-full h-24 sm:h-28 object-cover rounded" loading="lazy" src="../img/dudah 02.jpg" alt="Minha Loja">
+          <p class="text-center text-yellow-600 font-bold text-xs mt-1">Minha Loja 💄</p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+    <div class="text-center mt-12 sm:mt-16">
+     <a href="#price-box" data-template-id="cta-story" class="canva-button inline-block text-white font-extrabold text-sm sm:text-base md:text-lg px-8 sm:px-12 py-3 sm:py-4 rounded-full glow-pink transition-all duration-300 hover:scale-105" style="background: linear-gradient(0deg, rgb(219, 39, 119), rgb(236, 72, 153)); color: rgb(255, 255, 255); font-weight: 800; font-style: normal; font-size: 16px;">QUERO MUDAR MINHA REALIDADE 💖</a>
+    </div>
+   </section><!-- Access Cards -->
+   <div class="w-full px-4 py-12 sm:py-16 text-center max-w-6xl mx-auto">
+    <p class="text-pink-400 font-bold tracking-widest text-sm mb-4 animate-pulse-glow">✨ EXCLUSIVIDADE ✨</p>
+    <h2 data-template-id="access-title" class="canva-text text-3xl sm:text-4xl md:text-5xl font-black text-glow-pink leading-tight mb-4" style="color: rgb(255, 255, 255); font-weight: 900; font-style: normal; font-size: 24px;">VEJA O QUE VOCÊ VAI TER ACESSO AGORA</h2>
+    <p data-template-id="access-subtitle" class="canva-text text-gray-300 text-sm sm:text-base max-w-2xl mx-auto mb-12" style="color: rgb(209, 213, 219); font-weight: 400; font-style: normal; font-size: 16px;">Um Combo Completo com fornecedores, materiais e acessos para encontrar produtos e organizar melhor suas compras.</p>
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6 auto-rows-max">
+     <!-- Card 1 - Carousel -->
+     <div class="group relative overflow-hidden rounded-2xl border border-pink-500/30 hover:border-pink-500/60 transition-all duration-300 bg-gradient-to-br from-pink-500/5 to-black h-full">
+      <div class="absolute inset-0 bg-gradient-to-b from-pink-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+      <div class="p-6 sm:p-8 relative z-10 flex flex-col h-full">
+       <!-- Carousel Container -->
+       <div class="mb-6 aspect-square rounded-xl overflow-hidden bg-black/50 relative flex-shrink-0">
+        <!-- Slides -->
+        <div class="absolute inset-0 transition-opacity duration-500 opacity-100" id="card1-slide-1">
+         <img data-template-id="card1-slide1" class="canva-image w-full h-full object-cover" loading="lazy" src="../img/produtos 05.png" alt="Maquiagem e Cosméticos">
+        </div>
+        <div class="absolute inset-0 transition-opacity duration-500 opacity-0" id="card1-slide-2">
+         <img data-template-id="card1-slide2" class="canva-image w-full h-full object-cover" loading="lazy" src="https://images.pexels.com/photos/1571585/beauty-fashion-background-shop-1571585.jpeg" alt="Close-up of diverse lipsticks in a store showcasing various shades and brands for beauty enthusiasts.">
+        </div>
+        <div class="absolute inset-0 transition-opacity duration-500 opacity-0" id="card1-slide-3">
+         <img data-template-id="card1-slide3" class="canva-image w-full h-full object-cover" loading="lazy" src="../img/maquiagem 03.jpg" alt="Maquiagem e produtos de beleza">
+        </div><!-- Navigation Buttons --> <button type="button" class="carousel-prev absolute left-2 top-1/2 -translate-y-1/2 z-20 w-8 h-8 flex items-center justify-center rounded-full bg-white/20 hover:bg-white/40 transition-all" data-carousel="card1" aria-label="Slide anterior"> <i data-lucide="chevron-left" style="width:20px;height:20px;color:white;"></i> </button> <button type="button" class="carousel-next absolute right-2 top-1/2 -translate-y-1/2 z-20 w-8 h-8 flex items-center justify-center rounded-full bg-white/20 hover:bg-white/40 transition-all" data-carousel="card1" aria-label="Próximo slide"> <i data-lucide="chevron-right" style="width:20px;height:20px;color:white;"></i> </button> <!-- Indicators -->
+        <div class="absolute bottom-2 left-1/2 -translate-x-1/2 z-20 flex gap-2">
+         <button type="button" class="carousel-indicator w-2 h-2 rounded-full bg-white/60 transition-all" data-carousel="card1" data-slide="0" aria-label="Ir para slide 1"></button> <button type="button" class="carousel-indicator w-2 h-2 rounded-full bg-white/30 transition-all" data-carousel="card1" data-slide="1" aria-label="Ir para slide 2"></button> <button type="button" class="carousel-indicator w-2 h-2 rounded-full bg-white/30 transition-all" data-carousel="card1" data-slide="2" aria-label="Ir para slide 3"></button>
+        </div>
+       </div>
+       <h3 data-template-id="card1-title" class="canva-text font-bold text-base sm:text-lg text-white mb-2 mt-auto" style="color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 19px;">💎 TOP 50+ FORNECEDORES</h3>
+       <p data-template-id="card1-desc" class="canva-text text-gray-400 text-sm" style="color: rgb(156, 163, 175); font-weight: 400; font-style: normal; font-size: 16px;">Mais de 50 fornecedores de diversos segmentos para você encontrar produtos, ampliar seu catálogo e descobrir novas oportunidades de revenda.
+
+
+
+
+
+
+
+
+
+
+</p>
+      </div>
+     </div><!-- Card 2 -->
+     <div class="group relative overflow-hidden rounded-2xl border border-yellow-500/30 hover:border-yellow-500/60 transition-all duration-300 bg-gradient-to-br from-yellow-500/5 to-black h-full">
+      <div class="absolute inset-0 bg-gradient-to-b from-yellow-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+      <div class="p-6 sm:p-8 relative z-10 flex flex-col h-full">
+      <div class="mb-6 aspect-square rounded-xl overflow-hidden bg-black/50 flex-shrink-0">
+       <img data-template-id="card2-image" class="canva-image w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" loading="lazy" src="../img/top 10.png" onerror="this.onerror=null;this.src='../img/produtos 05.png'" alt="Top 10 fornecedores de maquiagem">
+      </div>
+       <h3 data-template-id="card2-title" class="canva-text font-bold text-base sm:text-lg text-white mb-2 mt-auto" style="color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 19px;">💄 TOP 10 FORNECEDORES DE MAQUIAGEM</h3>
+       <p data-template-id="card2-desc" class="canva-text text-gray-400 text-sm" style="color: rgb(156, 163, 175); font-weight: 400; font-style: normal; font-size: 16px;">10 fornecedores selecionados de maquiagem e cosméticos para quem quer trabalhar com produtos de alta procura e boas oportunidades de margem.
+
+
+
+
+
+
+
+
+</p>
+      </div>
+     </div><!-- Card 3 - Nichos -->
+     <div class="group relative overflow-hidden rounded-2xl border border-pink-500/30 hover:border-pink-500/60 transition-all duration-300 bg-gradient-to-br from-pink-500/5 to-black h-full">
+      <div class="absolute inset-0 bg-gradient-to-b from-pink-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+      <div class="p-6 sm:p-8 relative z-10 flex flex-col h-full">
+       <div class="mb-6 aspect-square rounded-xl overflow-hidden bg-black/50 flex-shrink-0 flex items-center justify-center">
+        <img data-template-id="card3-image" class="canva-image w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" loading="lazy" src="../img/produtos 10.png" alt="Diversos nichos">
+       </div>
+       <h3 data-template-id="card3-title" class="canva-text font-bold text-base sm:text-lg text-white mb-2 mt-auto" style="color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 19px;">📦 ASSESSOR EXCLUSIVO + GRUPO DE DIVISÃO DE CAIXAS</h3>
+       <p data-template-id="card3-desc" class="canva-text text-gray-400 text-sm" style="color: rgb(156, 163, 175); font-weight: 400; font-style: normal; font-size: 16px;">Acesso ao Assessor Exclusivo e ao Grupo de Divisão de Caixas para ajudar você a organizar compras e pedidos de forma mais estratégica.
+</p>
+      </div>
+     </div>
+    </div>
+    <div class="mt-12 sm:mt-16 text-center">
+     <p data-template-id="access-note" class="canva-text text-gray-400 text-sm sm:text-base mb-6" style="color: rgb(156, 163, 175); font-weight: 400; font-style: normal; font-size: 16px;">Todos os acessos do Combo já estão inclusos na sua compra.</p><a href="#price-box" data-template-id="cta-access" class="canva-button inline-block text-white font-extrabold text-sm sm:text-base md:text-lg px-8 sm:px-12 py-3 sm:py-4 rounded-full glow-pink transition-all duration-300 hover:scale-105" style="background: linear-gradient(0deg, rgb(219, 39, 119), rgb(236, 72, 153)); color: rgb(255, 255, 255); font-weight: 800; font-style: normal; font-size: 16px;">QUERO O COMBO COMPLETO 🎁</a>
+    </div>
+   </div><!-- Package Highlight -->
+   <section class="w-full px-4 py-10 sm:py-16 max-w-4xl mx-auto text-center">
+    <div class="rounded-3xl border-2 border-pink-500/50 p-7 sm:p-10 bg-gradient-to-br from-pink-500/15 via-black to-yellow-500/10" style="box-shadow: 0 0 35px rgba(255, 45, 138, 0.18), 0 0 28px rgba(245, 197, 66, 0.12);">
+     <p class="text-yellow-300 font-bold tracking-widest text-xs sm:text-sm mb-3">COMBO COMPLETO</p>
+     <h2 class="text-2xl sm:text-4xl font-black text-white text-glow-pink mb-4">VOCÊ NÃO ESTÁ COMPRANDO APENAS UMA LISTA</h2>
+     <p class="text-gray-300 text-sm sm:text-base max-w-2xl mx-auto mb-7">Você recebe uma oferta completa com fornecedores, materiais e acessos para descobrir produtos e organizar melhor suas compras.</p>
+     <div class="text-left max-w-xl mx-auto space-y-3 text-sm sm:text-base font-bold text-white">
+      <p>✓ TOP 50+ FORNECEDORES</p>
+      <p>✓ TOP 10 FORNECEDORES DE MAQUIAGEM</p>
+      <p>✓ ASSESSOR EXCLUSIVO</p>
+      <p>✓ GRUPO DE DIVISÃO DE CAIXAS</p>
+     </div>
+     <p class="mt-7 text-pink-300 font-black tracking-wide">TUDO ISSO EM UM ÚNICO ACESSO.</p>
+    </div>
+   </section><!-- Offer -->
+   <section class="w-full px-4 py-16 sm:py-20 flex justify-center" id="price-box">
+   <div class="price-box">
+     <div class="ribbon">57% OFF</div>
+      <div class="offer-columns">
+       <div class="offer-details">
+        <h2>🔥 COMBO COMPLETO</h2>
+        <p class="offer-subtitle">4 ACESSOS EM 1</p>
+        <p class="offer-includes">Você recebe:</p>
+        <ul>
+         <li>Top 50+ Fornecedores</li>
+         <li>Top 10 Fornecedores de Maquiagem</li>
+         <li>Assessor Exclusivo</li>
+         <li>Grupo de Divisão de Caixas</li>
+        </ul>
+       </div>
+       <div class="offer-pricing">
+        <div class="old-price">De R$297,90</div>
+        <div class="price-amount">12x R$15,49</div>
+        <div class="installments">ou R$147,00 à vista</div>
+        <div class="pix-info">💚 PIX com desconto</div>
+        <div class="save-amount">💰 Você economiza R$150,90 hoje</div>
+        <div class="timer-box">
+         <h3>⏰ ESTA OFERTA TERMINA EM</h3>
+         <div class="count" id="countdown-timer">11:42</div>
+        </div>
+        <a href="https://pay.cakto.com.br/vfnn3mk_505100?affiliate=GjbWQLrY" target="_blank" rel="noopener noreferrer" class="price-button">QUERO GARANTIR MEU ACESSO</a>
+        <div class="secure-info">🔒 Compra 100% Segura</div>
+        <div class="stars-info">⭐⭐⭐⭐⭐ +500 clientes satisfeitos</div>
+       </div>
+      </div>
+    </div>
+   </section><!-- Guarantee Section -->
+   <section class="w-full px-4 py-16 sm:py-24 text-center max-w-4xl mx-auto">
+    <div class="rounded-3xl border-2 border-green-500/50 p-8 sm:p-12 bg-gradient-to-br from-green-500/10 to-green-900/10 relative overflow-hidden">
+     <div class="absolute top-0 right-0 w-40 h-40 bg-green-500/5 rounded-full blur-3xl -mr-20 -mt-20"></div>
+     <div class="relative z-10">
+      <div class="flex justify-center mb-6"><img data-template-id="guarantee-seal" class="canva-image w-40 h-40 sm:w-52 sm:h-52 object-contain" loading="lazy" src="../img/selo de 7 dias.png" alt="Selo de 7 dias">
+      </div>
+      <h2 data-template-id="guarantee-title" class="canva-text text-3xl sm:text-4xl md:text-5xl font-black text-green-400 mb-4" style="color: rgb(34, 197, 94); font-weight: 900; font-style: normal; font-size: 32px;">GARANTIA DE 7 DIAS</h2>
+      <p data-template-id="guarantee-subtitle" class="canva-text text-gray-300 text-sm sm:text-base max-w-2xl mx-auto mb-8" style="color: rgb(209, 213, 219); font-weight: 400; font-style: normal; font-size: 16px;">Compre com confiança! Se o pacote não atender suas expectativas, você terá 7 dias para solicitar reembolso total.</p>
+      <div class="space-y-4 text-left max-w-xl mx-auto mb-8">
+       <div class="flex items-start gap-3 sm:gap-4"><i data-lucide="check" style="width:24px;height:24px;color:#22c55e;" class="flex-shrink-0 mt-1"></i>
+        <p data-template-id="guarantee-p1" class="canva-text text-gray-300 text-sm sm:text-base" style="color: rgb(209, 213, 219); font-weight: 400; font-style: normal; font-size: 16px;">Se não gostar do pacote, você tem 7 dias para solicitar o reembolso total</p>
+       </div>
+       <div class="flex items-start gap-3 sm:gap-4"><i data-lucide="check" style="width:24px;height:24px;color:#22c55e;" class="flex-shrink-0 mt-1"></i>
+        <p data-template-id="guarantee-p2" class="canva-text text-gray-300 text-sm sm:text-base" style="color: rgb(209, 213, 219); font-weight: 400; font-style: normal; font-size: 16px;">Reembolso integral, sem perguntas, sem burocracia - nossa confiança no produto é 100%</p>
+       </div>
+       <div class="flex items-start gap-3 sm:gap-4"><i data-lucide="check" style="width:24px;height:24px;color:#22c55e;" class="flex-shrink-0 mt-1"></i>
+        <p data-template-id="guarantee-p3" class="canva-text text-gray-300 text-sm sm:text-base" style="color: rgb(209, 213, 219); font-weight: 400; font-style: normal; font-size: 16px;">Qualquer dúvida, basta entrar em contato - devolvemos seu dinheiro sem questionamentos!</p>
+       </div>
+      </div>
+      <p data-template-id="guarantee-note" class="canva-text text-gray-400 text-xs sm:text-sm italic" style="color: rgb(156, 163, 175); font-weight: 400; font-style: normal; font-size: 16px;">Estamos tão confiantes na qualidade do pacote que oferecemos esta garantia sem riscos para você.</p>
+     </div>
+    </div>
+   </section><!-- FAQ -->
+   <section class="w-full px-4 py-12 sm:py-16 max-w-4xl mx-auto">
+    <h2 data-template-id="faq-title" class="canva-text text-2xl sm:text-3xl md:text-4xl font-black text-center mb-12" style="color: rgb(255, 255, 255); font-weight: 900; font-style: normal; font-size: 24px;">Dúvidas Frequentes</h2>
+    <div class="space-y-4 sm:space-y-6">
+     <div class="bg-gradient-to-r from-pink-500/5 to-yellow-500/5 border border-pink-500/20 rounded-2xl p-4 sm:p-6 hover:border-pink-500/50 transition-all group">
+      <h3 data-template-id="faq1-q" class="canva-text font-bold text-sm sm:text-base text-white mb-2" style="color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 19px;">1. Os fornecedores são realmente confiáveis?</h3>
+      <p data-template-id="faq1-a" class="canva-text text-gray-400 text-xs sm:text-sm ml-8" style="color: rgb(156, 163, 175); font-weight: 400; font-style: normal; font-size: 16px;">Sim. Os fornecedores do pacote foram selecionados com base em experiência real de compra e revenda, para ajudar você a escolher com mais segurança.</p>
+     </div>
+     <div class="bg-gradient-to-r from-yellow-500/5 to-pink-500/5 border border-yellow-500/20 rounded-2xl p-4 sm:p-6 hover:border-yellow-500/50 transition-all group">
+      <h3 data-template-id="faq2-q" class="canva-text font-bold text-sm sm:text-base text-white mb-2" style="color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 19px;">2. Preciso investir muito dinheiro para começar?</h3>
+      <p data-template-id="faq2-a" class="canva-text text-gray-400 text-xs sm:text-sm ml-8" style="color: rgb(156, 163, 175); font-weight: 400; font-style: normal; font-size: 16px;">Não. O pacote possui fornecedores com e sem pedido mínimo, permitindo começar mesmo com pouco dinheiro e crescer no seu ritmo.</p>
+     </div>
+     <div class="bg-gradient-to-r from-pink-500/5 to-yellow-500/5 border border-pink-500/20 rounded-2xl p-4 sm:p-6 hover:border-pink-500/50 transition-all group">
+      <h3 data-template-id="faq3-q" class="canva-text font-bold text-sm sm:text-base text-white mb-2" style="color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 19px;">3. O TOP 10 DE MAQUIAGEM ESTÁ INCLUSO?</h3>
+      <p data-template-id="faq3-a" class="canva-text text-gray-400 text-xs sm:text-sm ml-8" style="color: rgb(156, 163, 175); font-weight: 400; font-style: normal; font-size: 16px;">Sim. O TOP 10 de Fornecedores de Maquiagem já está incluso no pacote. Você não precisa comprar separadamente.</p>
+     </div>
+     <div class="bg-gradient-to-r from-yellow-500/5 to-pink-500/5 border border-yellow-500/20 rounded-2xl p-4 sm:p-6 hover:border-yellow-500/50 transition-all group">
+      <h3 data-template-id="faq4-q" class="canva-text font-bold text-sm sm:text-base text-white mb-2" style="color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 19px;">4. O que são o Assessor Exclusivo e o Grupo de Divisão de Caixas?</h3>
+      <p data-template-id="faq4-a" class="canva-text text-gray-400 text-xs sm:text-sm ml-8" style="color: rgb(156, 163, 175); font-weight: 400; font-style: normal; font-size: 16px;">São acessos exclusivos incluídos no Combo, criados para ajudar você a organizar compras, pedidos e a divisão de caixas com mais estratégia.</p>
+     </div>
+     <div class="bg-gradient-to-r from-pink-500/5 to-yellow-500/5 border border-pink-500/20 rounded-2xl p-4 sm:p-6 hover:border-pink-500/50 transition-all group">
+      <h3 class="canva-text font-bold text-sm sm:text-base text-white mb-2" style="color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 19px;">5. Vou receber todos os acessos com uma única compra?</h3>
+      <p class="canva-text text-gray-400 text-xs sm:text-sm ml-8" style="color: rgb(156, 163, 175); font-weight: 400; font-style: normal; font-size: 16px;">Sim. Ao realizar uma única compra, você terá acesso ao Combo Completo: TOP 50+ Fornecedores, TOP 10 de Maquiagem, Assessor Exclusivo e Grupo de Divisão de Caixas.</p>
+     </div>
+    </div>
+   </section><!-- Final CTA -->
+   <section class="w-full px-4 py-20 sm:py-28 text-center">
+    <a href="#price-box" data-template-id="cta-final" class="canva-button inline-block text-white font-extrabold text-sm sm:text-base md:text-lg px-8 sm:px-14 py-3 sm:py-5 rounded-full glow-pink transition-all duration-300 hover:scale-110" style="background: linear-gradient(0deg, rgb(219, 39, 119), rgb(236, 72, 153)); color: rgb(255, 255, 255); font-weight: 800; font-style: normal; font-size: 16px;">QUERO ACESSO IMEDIATO 🎁</a>
+    <p data-template-id="final-note" class="canva-text text-gray-500 text-xs sm:text-sm mt-4" style="color: rgb(107, 114, 128); font-weight: 400; font-style: normal; font-size: 16px;">Acesso imediato após a confirmação do pagamento</p>
+   </section><!-- Footer -->
+   <footer class="w-full px-4 py-8 sm:py-12 text-center border-t border-white/5">
+    <div class="mb-6 sm:mb-8">
+     <p data-template-id="footer-support" class="canva-text text-gray-400 font-semibold mb-4 sm:mb-6 text-sm sm:text-base" style="color: rgb(156, 163, 175); font-weight: 600; font-style: normal; font-size: 16px;">💬 Suporte &amp; Comunidade</p>
+     <div class="flex justify-center gap-4 sm:gap-6">
+      <a href="https://www.instagram.com/dudahfreitasmentoradelojistas/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-12 sm:w-16 h-12 sm:h-16 rounded-full bg-gradient-to-br from-pink-600 to-purple-600 hover:from-pink-500 hover:to-purple-500 transition-all duration-300 hover:scale-110 glow-pink"><i data-lucide="instagram" style="width:24px;height:24px;color:white;"></i></a> <a href="https://chat.whatsapp.com/E2mFTJa5e4PLFFmUqocnuO" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-12 sm:w-16 h-12 sm:h-16 rounded-full bg-gradient-to-br from-green-500 to-green-600 hover:from-green-400 hover:to-green-500 transition-all duration-300 hover:scale-110" style="box-shadow: 0 0 20px rgba(34, 197, 94, 0.4);"><i data-lucide="message-circle" style="width:24px;height:24px;color:white;"></i></a>
+     </div>
+    </div>
+    <p data-template-id="footer-copy" class="canva-text text-gray-600 text-xs" style="color: rgb(75, 85, 99); font-weight: 400; font-style: normal; font-size: 16px;">© 2026 CB Oficial • Feito Por Gustavo Rocha</p>
+   </footer>
+  </div>
+  <script>
+    lucide.createIcons();
+
+    // Timer - counts down from 19:00 to 00:00
+    (function() {
+      let timeLeft = 19 * 60;
+      
+      function update() {
+        const m = String(Math.floor(timeLeft / 60)).padStart(2, '0');
+        const s = String(timeLeft % 60).padStart(2, '0');
+        
+        const fm = document.getElementById('floating-timer-minutes');
+        const fs = document.getElementById('floating-timer-seconds');
+        const ct = document.getElementById('countdown-timer');
+        
+        if (fm) fm.textContent = m;
+        if (fs) fs.textContent = s;
+        if (ct) ct.textContent = m + ':' + s;
+        
+        if (timeLeft > 0) {
+          timeLeft--;
+        }
+        
+        setTimeout(update, 1000);
+      }
+      
+      update();
+    })();
+
+    // Carousel functionality
+    const carousels = {
+      card1: { current: 0, total: 3 }
+    };
+
+    function showSlide(carouselId, slideIndex) {
+      const carousel = carousels[carouselId];
+      if (!carousel) return;
+
+      // Normalize index
+      if (slideIndex < 0) slideIndex = carousel.total - 1;
+      if (slideIndex >= carousel.total) slideIndex = 0;
+      carousel.current = slideIndex;
+
+      // Hide all slides and update indicators
+      for (let i = 1; i <= carousel.total; i++) {
+        const slide = document.getElementById(`${carouselId}-slide-${i}`);
+        const indicator = document.querySelector(`.carousel-indicator[data-carousel="${carouselId}"][data-slide="${i-1}"]`);
+        
+        if (slide) {
+          slide.style.opacity = (i - 1 === slideIndex) ? '1' : '0';
+          slide.style.pointerEvents = (i - 1 === slideIndex) ? 'auto' : 'none';
+        }
+        if (indicator) {
+          if (i - 1 === slideIndex) {
+            indicator.style.backgroundColor = 'rgba(255, 255, 255, 0.6)';
+          } else {
+            indicator.style.backgroundColor = 'rgba(255, 255, 255, 0.3)';
+          }
+        }
+      }
+    }
+
+    // Carousel navigation
+    document.addEventListener('click', (e) => {
+      const prevBtn = e.target.closest('.carousel-prev');
+      const nextBtn = e.target.closest('.carousel-next');
+      const indicator = e.target.closest('.carousel-indicator');
+      
+      if (prevBtn) {
+        const carouselId = prevBtn.dataset.carousel;
+        const carousel = carousels[carouselId];
+        if (carousel) {
+          showSlide(carouselId, carousel.current - 1);
+        }
+      }
+      if (nextBtn) {
+        const carouselId = nextBtn.dataset.carousel;
+        const carousel = carousels[carouselId];
+        if (carousel) {
+          showSlide(carouselId, carousel.current + 1);
+        }
+      }
+      if (indicator) {
+        const carouselId = indicator.dataset.carousel;
+        const slideIndex = parseInt(indicator.dataset.slide);
+        showSlide(carouselId, slideIndex);
+      }
+    });
+  </script>
+ 
+</body></html> 
